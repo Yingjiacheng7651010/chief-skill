@@ -8,7 +8,7 @@
     {
       "name": "chief-skill",
       "description": "Coordinate complex goals through planning, bounded delegation, verification, and evidence-based delivery.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source": "./",
       "author": {
         "name": "Yingjiacheng7651010"

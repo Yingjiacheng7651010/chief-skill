@@ -18,7 +18,12 @@ CLI = Path(__file__).with_name("install_skill.py").resolve()
 
 class InstallerTests(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
+        # On Windows, the default temporary directory may live under AppData,
+        # which the project-only installer deliberately rejects. Put disposable
+        # project fixtures under the checked-out repository instead.
+        temp = tempfile.TemporaryDirectory(
+            prefix=".chief-install-test-", dir=CLI.parent.parent
+        )
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.project = self.root / "my project"
@@ -131,6 +136,17 @@ class InstallerTests(unittest.TestCase):
         with self.assertRaises(installer.InstallError):
             installer.install("codex", self.project, source=self.source)
         self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_refuses_home_and_appdata_even_when_existing(self):
+        fake_home = self.root / "fake-home"
+        appdata_project = fake_home / "AppData" / "Local" / "Temp" / "existing-project"
+        appdata_project.mkdir(parents=True)
+        with patch.object(Path, "home", return_value=fake_home):
+            for destination in (fake_home, appdata_project):
+                with self.subTest(destination=destination), self.assertRaises(installer.InstallError):
+                    installer.install("codex", destination, source=self.source)
+        self.assertEqual(list(appdata_project.iterdir()), [])
+        self.assertFalse((fake_home / ".agents").exists())
 
     def test_unknown_host_is_refused(self):
         with self.assertRaises(installer.InstallError):

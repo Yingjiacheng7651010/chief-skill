@@ -1,0 +1,20 @@
+{
+  "name": "chief-skill-marketplace",
+  "interface": {
+    "displayName": "Chief Skill Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "chief-skill",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

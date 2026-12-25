@@ -1,28 +1,39 @@
 # Chief Skill
 
-**A lightweight, host-independent workflow for turning a complex goal into a verified deliverable.**
+**A portable chief-agent workflow for turning a complex goal into a verified deliverable.**
 
-首脑 Skill：将用户目标转化为清晰、可执行、可验证的交付成果。避免重新创建一个沉重的 Agent 框架，通过 Skill 指令使用宿主已有能力。
+首脑 Skill：明确目标、安排任务、调度协作、验证结果、可靠交付。无需搭建独立 Agent 服务，也不依赖某一家模型。
 
-## Workflow / 工作流程
+## Install and invoke
 
-1. Clarify the goal and constraints / 明确目标与约束
-2. Plan tasks and dependencies / 制定任务和依赖计划
-3. Execute or delegate to available subagents / 执行或根据能力分工
-4. Verify real artifacts, revise failures / 实际验收与返工
-5. Deliver results and limitations / 交付结果与限制
+The canonical skill lives in [`skills/chief-skill/`](skills/chief-skill/SKILL.md). The root `SKILL.md` is a compatibility mirror for manual readers. Copy the canonical folder intact so its references and UI metadata remain available.
 
-## Try it
+### Project-local installation
 
-Read `SKILL.md` into a capable AI agent, then provide a goal and constraints. If your host supports Agent Skills, install the folder according to that host's documented skill installation method. Otherwise, explicitly ask it to read `SKILL.md` before acting. The skill does not grant tools or access, or implement its own agent runtime. Start with an isolated workspace; do not grant external access just to use this skill.
+```sh
+python scripts/install_skill.py --host codex --project /path/to/project --dry-run
+python scripts/install_skill.py --host codex --project /path/to/project
+```
 
-Example prompt:
+See the [host adapter guide](adapters/skill-hosts.md) for supported host IDs, paths and invocation syntax. The installer never changes global settings or overwrites an existing skill. For native plugin/extension packages, see [plugin adapters](adapters/plugins.md). No automatic hook execution, external API key or paid service is required by the skill itself.
 
-> Read SKILL.md and follow its workflow. In a new isolated directory, implement an offline Markdown search tool using only the Python standard library. Include a reproducible test and report what was actually verified.
+Codex-capable hosts can use `$chief-skill`; other hosts use their native skill/command list where supported. If a host has no native skills, ask it to read the root `SKILL.md` and referenced files manually. After actual invocation the skill requests one short `Chief Skill | mode: ... | goal: ...` activation line. Native skill chips, dialogs, and status UI depend on the host; a chat line does not prove native installation.
 
-## Reproduce the examples
+## Core workflow
 
-Python 3.13 was used for the initial tests. The examples require no third-party dependencies, personal data, or service API.
+1. Clarify the actual outcome and constraints; ask only questions that change the solution.
+2. Plan the smallest complete tasks, with dependencies, bounded write scopes and observable acceptance checks.
+3. Execute directly or delegate to genuinely available subagents; respect plan-only requests and use advisory mode if tools are unavailable.
+4. Verify actual artifacts and test output; repair specific failures without claiming skipped checks pass.
+5. Deliver the result, how to use it and any unresolved limitation.
+
+Example:
+
+> Use Chief Skill. In an isolated folder, implement an offline Markdown search tool using only the Python standard library. Include runnable tests and report what was actually verified.
+
+## Reproduce the example tests
+
+The existing examples use synthetic data and Python 3.13 standard library. Run from the repository root:
 
 ```sh
 cd demo
@@ -36,14 +47,12 @@ python -m unittest -v
 python wiki_index.py samples Python
 ```
 
-- Single-agent example: 5 tests passed.
-- Multi-agent example: independently authored implementation and acceptance tests, integrated by the chief. 9 passed, 1 skipped on Windows due to unavailable symlink-creation privileges. The CLI also confirmed duplicate passage merging and both source references.
-- Details: [multi-agent plan](demo-multi/PLAN.md), [test report](demo-multi/TEST-REPORT.md).
+Initial v0.1 manual invocation results: 5 single-agent tests passed; independent implementation and acceptance agents produced 9 passes, 1 skip (Windows symlink privilege not available). The CLI verified duplicate merging and both source references. See [plan](demo-multi/PLAN.md), [report](demo-multi/TEST-REPORT.md).
 
-These are initial demonstrations of manually loaded instructions, not evidence of automatic skill discovery, guaranteed results on arbitrary hosts, or superior cost/latency. The sample tools are lexical retrieval, not a full RAG system.
+These tests verify example program behavior, not automatic discovery, relative efficiency, or success in every host. See [behavioral evaluation protocol](evals/README.md) for a repeatable A/B test design. No cost, speed, or token-saving claim is made without measurements.
 
 ## Origins and license
 
-The workflow is inspired by [Superpowers](https://github.com/obra/superpowers) (reference commit `522986dabe61efd8bee711a6ffe30df679cf6195`, MIT), particularly its goal clarification, planning, execution and verification workflows, and lessons learned from [Agent-Hive](https://github.com/Yingjiacheng7651010/agent-hive). Chief Skill's instructions and demonstration code were developed separately; this repository does not redistribute the Superpowers codebase. See [LICENSE](LICENSE).
+Inspired by [Superpowers](https://github.com/obra/superpowers) (reference commit `522986dabe61efd8bee711a6ffe30df679cf6195`) for staged coordination and [Ponytail](https://github.com/DietrichGebert/ponytail) for concise engineering rules, explicit scope and portable distribution. Chief Skill develops its own workflow based on [Agent-Hive](https://github.com/Yingjiacheng7651010/agent-hive) lessons; it does not redistribute either upstream codebase. MIT license, see [LICENSE](LICENSE).
 
-Initial version: v0.1.0.
+v0.2.0: standardized skill package, project-local adapters for 13 host IDs, UI metadata, Codex and Claude Code plugin manifests, Gemini and Qwen extension manifests, and evaluation protocol. See [v0.2 validation record](evals/v0.2-validation.md) for exactly what was tested. Host runtime activation and live cross-host comparisons remain to be verified where noted.

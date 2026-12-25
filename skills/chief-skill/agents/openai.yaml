@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chief Skill"
+  short_description: "Coordinate complex work from goal to proof"
+  icon_large: "./assets/chief-skill.svg"
+  brand_color: "#0F766E"
+  default_prompt: "Use $chief-skill to plan, execute, and verify my goal."

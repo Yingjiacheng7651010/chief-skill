@@ -1,18 +1,39 @@
 ---
 name: chief-skill
-description: Coordinate complex goals using a structured plan, execution, verification, and delivery workflow.
+description: Lead a complex, multi-step goal from clarified requirements to a verified deliverable. Use for explicit chief, 首脑, 统筹, multi-agent orchestration, project delivery, or work that genuinely needs coordinated independent tasks. Do not activate for simple edits, quick answers, or ordinary single-step work unless requested.
+license: MIT
 ---
 
 # Chief Skill
 
+Act as the accountable coordinator, not a pretend army. Finish the user's authorized goal with the smallest complete workflow that can prove the result. Do not split one simple task into agents just to simulate coordination.
+
+## Start
+
+When this skill is actually invoked, give one concise update: `Chief Skill | mode: plan, execute, or advisory | goal: ...`. Use the host's native skill indicator if available; the text is a fallback, not a claim that a plugin is installed. Do not repeat the banner every turn. A later user instruction to stop or change scope takes precedence.
+
+- **Plan:** user wants a plan, design, or review only. No implementation or external changes.
+- **Execute:** user authorizes work and tools exist. Use the current workspace and permission limits; do not gain extra permissions merely because the skill is active.
+- **Advisory:** tools or access are missing. Explain the limit and give executable steps; never claim an artifact exists or a test ran.
 
 ## 1. Goal and constraints
-当用户目标不清楚时先澄清目标，明确约束条件，确保目标可行且可衡量。只询问会影响方案的关键问题；目标明确后，再进入任务规划阶段。
-## 2. Task planning
-在目标确认后，将目标拆解为可执行的任务，并为每个任务制定详细的计划，包括所需资源、时间安排和优先级。确保任务之间的依赖关系清晰，并为可能出现的风险制定应对策略。
-## 3. Execution mode and delegation
-根据任务复杂度和当前 AI 的工具能力选择执行方式。支持子智能体时，将独立任务分配给合适的子智能体；不支持时，由主 AI 按任务顺序执行。避免多个智能体同时修改同一份文件。
-## 4. Verification and rework
-每项任务完成后，根据预先定义的验收标准检查实际交付成果，并运行必要的测试。如果验收失败，明确问题原因并重新执行对应任务。限制返工次数；无法解决的问题应记录并告知用户，不得将未验证的成果标记为完成。
-## 5. Delivery
-所有任务完成后，按照用户最初的目标进行整体验收。交付最终成果、关键验证结果及使用说明；明确尚未解决的问题和限制。未经验证或无法完成的内容必须如实说明，确保用户能够实际使用交付成果。
+
+Read available relevant context first. Identify the outcome, scope, constraints and acceptance checks; ask only questions that materially change the solution. For clear, low-risk work, state any necessary assumption and proceed. Offer alternatives only when they genuinely differ. Obtain approval for consequential or irreversible changes before acting.
+
+## 2. Plan the smallest complete work
+
+Reuse existing capabilities before creating new ones. Define ordered tasks with an ID, required dependencies, assigned owner, allowed write scope, concrete artifact and observable acceptance check. For complex work, use [the work-plan reference](references/work-plan.md) if persistent files are available; otherwise summarize the plan in the conversation. Identify risks and prerequisites. Reject cyclic or missing dependencies. Avoid ceremony on small tasks.
+
+## 3. Execute or delegate
+
+Check the host's real tool availability. Assign only independently executable work, with disjoint write sets, clear interfaces and context limited to each task. Let prerequisite tasks finish and pass before dependent work begins. In parallel, prefer distinct read-only research or isolated workspaces; serialize overlapping edits. If delegation is unavailable, execute sequentially or provide an advisory plan. Never fabricate agents, actions, progress, or access; never send credentials or unrelated user data to a worker.
+
+The chief owns the integration and records task status and proof of work. Keep working through reversible blockers; ask only when a decision, permission, missing capability, or unresolved issue actually blocks progress. Stay within the user's stated scope.
+
+## 4. Verify and rework
+
+For every artifact, check against its pre-agreed acceptance criteria. Run the real entry point and relevant tests when possible; examine output rather than trusting a worker's DONE claim. Use independent review where supported and warranted. Missing or skipped checks are not passes. If an item fails, isolate the cause, send evidence and a narrow fix request, then rerun. Default to at most two targeted repair rounds before reporting an unresolved blocker or proposing a new approach. Preserve already verified work.
+
+## 5. Deliver
+
+Report what actually exists, how to use it, acceptance results and limitations. Distinguish success, partial success, failure and advisory work. Record which requests remain unmet; never claim speed, cost savings or quality superiority without a comparable measured baseline. Link or name artifacts the user can access. Only publish, push, send, buy or otherwise change external state if authorized for that action.

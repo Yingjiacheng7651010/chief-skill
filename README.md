@@ -1,3 +1,5 @@
+> **Project moved:** Chief Skill is now the Lite edition of [Agent-Hive](https://github.com/Yingjiacheng7651010/agent-hive). Both Lite and Full are maintained in that repository. This repository is preserved for historical releases; no original commits are deleted. See [Agent-Hive v0.3.0](https://github.com/Yingjiacheng7651010/agent-hive/releases/tag/v0.3.0).
+
 # Chief Skill
 
 **A portable chief-agent workflow for turning a complex goal into a verified deliverable.**
